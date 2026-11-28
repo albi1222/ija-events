@@ -399,7 +399,7 @@ lenis=new Lenis({smoothWheel:true,anchors:true});window.lenis=lenis;lenis.stop()
 
 
 /* =====================================================================
-   EXTRA MOTION · intro reveal, scroll hint, gold dust, scroll reveals, parallax
+   EXTRA MOTION · intro reveal, scroll hint, light sweep, scroll reveals, parallax
    ===================================================================== */
 {
   /* intro: camera settles in after the loader */
@@ -408,20 +408,8 @@ lenis=new Lenis({smoothWheel:true,anchors:true});window.lenis=lenis;lenis.stop()
   /* scroll hint */
   const sh=$('#shint');if(sh){sh.querySelector('.cap').textContent=LANG==='en'?'Scroll to enter':'Lëviz për të hyrë';
     onTick(()=>{const g=scrollY>innerHeight*.08;if(g!==sh.classList.contains('gone'))sh.classList.toggle('gone',g);});}
-  /* gold dust over the cinematic sequence */
-  const dc=$('#dust');
-  if(dc&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const dx=dc.getContext('2d'),mob=innerWidth<768,N=mob?26:48;let W2=0,H2=0,dpr=Math.min(devicePixelRatio||1,2);
-    const fit=()=>{W2=dc.clientWidth;H2=dc.clientHeight;dc.width=W2*dpr;dc.height=H2*dpr;dx.setTransform(dpr,0,0,dpr,0,0);};fit();addEventListener('resize',fit);
-    const P=Array.from({length:N},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.00012+Math.random()*.00035,ph:Math.random()*6.28,sw:.4+Math.random()*1.2}));
-    let last=performance.now();
-    onTick(t=>{const op=parseFloat(els.canvas.style.opacity||'1');dc.style.opacity=op;if(op<=0.01||document.hidden){last=t;return;}
-      const dt=Math.min(64,t-last);last=t;dx.clearRect(0,0,W2,H2);
-      for(const p of P){p.y-=p.v*dt;p.ph+=dt*.0012;if(p.y<-.03){p.y=1.03;p.x=Math.random();}
-        const x=(p.x+Math.sin(p.ph*p.sw)*.012)*W2,y=p.y*H2,a=.25+.45*(.5+.5*Math.sin(p.ph*1.7));
-        const g=dx.createRadialGradient(x,y,0,x,y,p.r*4);g.addColorStop(0,`rgba(240,220,170,${a})`);g.addColorStop(1,'rgba(240,220,170,0)');
-        dx.fillStyle=g;dx.beginPath();dx.arc(x,y,p.r*4,0,6.283);dx.fill();}});
-  }
+  /* golden light sweep follows the sequence visibility */
+  const swp=$('#sweep');if(swp)onTick(()=>{const op=els.canvas.style.opacity||'1';if(swp.style.opacity!==op)swp.style.opacity=op;});
   /* scroll reveals */
   const RV=[['#halls .hrow','up'],['#halls .x-title','fade'],['#menus .hrow','up'],['#menus .story','up'],
     ['#location .hrow','up'],['#location .lphoto','img'],['#location address','up'],['#location .lmap','img'],
