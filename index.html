@@ -94,7 +94,7 @@ button,input{font:inherit;color:inherit;background:none;border:0}
 .grid3{display:grid;grid-template-columns:1fr;gap:1.5rem;perspective:1400px}@media(min-width:1024px){.grid3{grid-template-columns:repeat(3,1fr)}}
 .num{font-weight:300;line-height:1;letter-spacing:-.02em;font-size:2.4rem}
 @media(min-width:640px){.num{font-size:3rem}}@media(min-width:1024px){.num{font-size:4.4rem}}
-.tilt{transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.tilt{transition:transform .7s var(--ease)}
 .c1{position:relative;min-height:32rem;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:1.5rem;background:var(--k2);padding:1.75rem}
 .c1>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2.4s var(--ease)}
 .c1.in>img{transform:scale(1)}.c1.in:hover>img{transform:scale(1.05)}
@@ -201,9 +201,10 @@ button,input{font:inherit;color:inherit;background:none;border:0}
 .bento{display:grid;gap:1.25rem;perspective:1600px}@media(min-width:1024px){.bento{grid-template-columns:repeat(4,1fr)}}
 .bc{position:relative;min-height:26rem;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-radius:1.5rem;padding:2rem;background:radial-gradient(120% 80% at 50% 0%,rgba(201,163,92,.14),transparent 60%),var(--k2)}
 .bc.wide{background:#000}@media(min-width:1024px){.bc.wide{grid-column:span 2}}
-.bc.wide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2s var(--ease)}
+.bc.wide>img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2s var(--ease)}
 .bc.wide:hover>img{transform:scale(1.05)}
-.bc.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,3,.6),rgba(5,4,3,.05) 45%,rgba(5,4,3,.7))}
+.bc.wide::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(5,4,3,.7),rgba(5,4,3,.1) 40%,rgba(5,4,3,.85))}.bc.wide h3,.bc.wide p,.bc.ph h3,.bc.ph p{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.bc.ph{background:#000}.bc.ph>img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2s var(--ease)}.bc.ph:hover>img{transform:scale(1.06)}.bc.ph::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(5,4,3,.4),rgba(5,4,3,.15) 30%,rgba(5,4,3,.82) 62%,rgba(5,4,3,.95))}.bc.ph p{color:var(--t)}.bc.ph .ico{background:rgba(5,4,3,.55);backdrop-filter:blur(8px)}
 .bc>*{position:relative;z-index:2}
 .bc h3{font-size:1.6rem;font-weight:300;line-height:1.3;letter-spacing:-.02em;color:var(--gl)}
 .bc p{max-width:20rem;font-size:1.1rem;color:var(--tm)}.bc.wide p{color:var(--t)}
@@ -340,7 +341,7 @@ footer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 <nav class="nav" id="nav">
   <div class="g"><a class="pill brand" href="#top" aria-label="IJA Events"><img src="/a/logo.svg" alt="IJA Events"></a>
   <div class="pill links"><a href="#sallat">Sallat</a><a href="#sherbimet">Shërbimet</a><a href="#v360">360°</a><a href="#galeria">Galeria</a><a href="#vendndodhja">Vendndodhja</a><a href="#kontakt">Kontakt</a></div></div>
-  <a class="cta-g mag" href="tel:+355692087803">Na telefononi</a>
+  <a class="cta-g mag" href="#kontakt">Na kontaktoni</a>
 </nav>
 
 <main id="top">
@@ -415,8 +416,8 @@ footer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
     <div class="ph2"><p class="eb"><i></i>Shërbimet</p><h2 class="disp rh gt" data-text="Si ju ndihmon IJA?"></h2><a class="btn-g mag" href="#kontakt">Na kontaktoni</a></div>
     <div class="bento">
       <article class="bc wide cr tilt"><img src="/a/p/grand4-1600.jpg" srcset="/a/p/grand4-1600.jpg 1600w,/a/p/grand4-2800.jpg 2800w,/a/full/grand4.jpg 7008w" sizes="(min-width:1024px) 50vw,100vw" alt="" loading="lazy"><h3>Dreka përkujtimore</h3><p>Menu tradicionale të përgatitura me kujdes, për pak ose shumë të ftuar, me shërbim të respektueshëm.</p></article>
-      <article class="bc cr tilt"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2c1.6 2.3 2.6 4 2.6 5.6A2.6 2.6 0 0 1 12 10.2a2.6 2.6 0 0 1-2.6-2.6C9.4 6 10.4 4.3 12 2zM10 12h4v10h-4z"/></svg></div><div><h3>Pritje ngushëllimesh</h3><p style="margin-top:.6rem">Salla të qeta, kafe dhe ujë për të ftuarit — gati sapo na telefononi.</p></div></article>
-      <article class="bc cr tilt"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.4 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.4 0 5.8 3.4 4.4 6.8C19.5 16.4 12 21 12 21z"/></svg></div><div><h3>Të dyzetat &amp; vjetorët</h3><p style="margin-top:.6rem">Përkujtime të organizuara sipas zakonit dhe dëshirës suaj, nga salla deri te dreka.</p></div></article>
+      <article class="bc ph cr tilt"><img src="/a/p/royal4-1600.jpg" srcset="/a/p/royal4-1600.jpg 1600w,/a/p/royal4-2800.jpg 2800w,/a/full/royal4.jpg 7008w" sizes="(min-width:1024px) 25vw,100vw" alt="Pritje ngushëllimesh" loading="lazy"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2c1.6 2.3 2.6 4 2.6 5.6A2.6 2.6 0 0 1 12 10.2a2.6 2.6 0 0 1-2.6-2.6C9.4 6 10.4 4.3 12 2zM10 12h4v10h-4z"/></svg></div><div><h3>Pritje ngushëllimesh</h3><p style="margin-top:.6rem">Salla të qeta, kafe dhe ujë për të ftuarit — gati sapo na telefononi.</p></div></article>
+      <article class="bc ph cr tilt"><img src="/a/p/table-1600.jpg" srcset="/a/p/table-1600.jpg 1600w,/a/p/table-2800.jpg 2800w,/a/full/table.jpg 7008w" sizes="(min-width:1024px) 25vw,100vw" alt="Të dyzetat dhe vjetorët" loading="lazy"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.4 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.4 0 5.8 3.4 4.4 6.8C19.5 16.4 12 21 12 21z"/></svg></div><div><h3>Të dyzetat &amp; vjetorët</h3><p style="margin-top:.6rem">Përkujtime të organizuara sipas zakonit dhe dëshirës suaj, nga salla deri te dreka.</p></div></article>
     </div>
   </section>
   <section class="loc" id="vendndodhja">
