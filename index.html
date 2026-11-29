@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/a/hero.png">
-<script type="importmap">{"imports":{"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs"}}</script>
+<script type="importmap">{"imports":{"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs","three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <style>
 :root{
   --k0:#050403;--k1:#0b0906;--k2:#14100b;--k3:#1d1710;
@@ -256,6 +256,65 @@ footer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 .prog{position:fixed;right:10px;top:50%;translate:0 -50%;z-index:55;height:120px;width:3px;border-radius:3px;background:rgba(201,163,92,.15);overflow:hidden}
 .prog i{position:absolute;inset:0;background:var(--metal);transform-origin:top;transform:scaleY(0)}
 @media(max-width:767px){.prog{display:none}}
+/* 360 halls */
+.v360{position:relative;height:100lvh;min-height:560px;background:var(--k0);overflow:hidden}
+.v360 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.v360 canvas:active{cursor:grabbing}
+.v360 .vf{position:absolute;inset:0;background:var(--k0);pointer-events:none;transition:opacity .8s var(--ease);z-index:3}
+.v360 .vshade{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(5,4,3,.7),transparent 26%,transparent 70%,rgba(5,4,3,.85))}
+.v360 .top{position:absolute;left:0;right:0;top:6rem;z-index:6;text-align:center;pointer-events:none;padding:0 1.5rem}
+.v360 .top h2{font-size:2rem}@media(min-width:640px){.v360 .top h2{font-size:2.5rem}}@media(min-width:1024px){.v360 .top h2{font-size:3.6rem}}
+.v360 .hint{margin-top:.8rem;color:var(--tm);font-size:.9rem;display:inline-flex;gap:.6rem;align-items:center}
+.v360 .hint svg{width:22px;height:22px;fill:var(--g);animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.v360 .hsl{position:absolute;inset:0;z-index:4;pointer-events:none}
+.hs{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.5rem;margin:-14px 0 0 -14px;pointer-events:auto;cursor:pointer;transition:opacity .3s}
+.hs i{position:relative;width:28px;height:28px;border-radius:50%;background:rgba(5,4,3,.45);box-shadow:inset 0 0 0 1.5px var(--gl);backdrop-filter:blur(6px)}
+.hs i::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--gl)}
+.hs i::after{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 1px rgba(236,214,162,.6);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.hs span{font-size:.8rem;padding:.35rem .75rem;border-radius:999px;background:rgba(5,4,3,.6);backdrop-filter:blur(8px);color:var(--gl);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .4s,transform .4s var(--ease)}
+.hs:hover span{opacity:1;transform:none}
+.hcard{position:absolute;z-index:7;left:50%;bottom:7.5rem;width:min(30rem,calc(100% - 3rem));translate:-50% 0;padding:1.4rem 1.6rem;border-radius:1.2rem;background:rgba(8,6,4,.78);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(201,163,92,.3);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .5s,transform .6s var(--ease)}
+.hcard.show{opacity:1;transform:none;pointer-events:auto}
+.hcard small{color:var(--g);letter-spacing:.25em;text-transform:uppercase;font-size:.7rem}
+.hcard h4{font-weight:300;font-size:1.5rem;color:var(--gl);margin:.3rem 0 .4rem}
+.hcard p{color:var(--tm);font-size:.95rem;line-height:1.6}
+.hcard .x{position:absolute;right:.8rem;top:.6rem;font-size:1.4rem;color:var(--tm);cursor:pointer}
+.vbar{position:absolute;z-index:6;left:1.5rem;right:5.5rem;bottom:1.6rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.rooms{display:flex;gap:.4rem;padding:.35rem;border-radius:999px;background:rgba(5,4,3,.5);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(201,163,92,.25)}
+.rooms button{cursor:pointer;padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;color:var(--tm);transition:background .4s,color .4s}
+.rooms button.on{background:var(--metal);background-size:200% 100%;color:#120d06}
+.vctl{display:flex;gap:.4rem}
+.vctl button{cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(5,4,3,.5);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(201,163,92,.25);color:var(--gl);transition:background .3s}
+.vctl button:hover,.vctl button.on{background:rgba(201,163,92,.25)}
+.vctl svg{width:18px;height:18px;fill:currentColor}
+.vname{position:absolute;z-index:6;left:1.5rem;top:50%;translate:0 -50%;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--g);writing-mode:vertical-rl;transform:rotate(180deg)}
+@media(max-width:767px){.vname{display:none}.vbar{justify-content:center}.rooms button{padding:.55rem .8rem;font-size:.78rem}.hcard{bottom:9rem}}
+/* location */
+.loc{position:relative;z-index:20;background:var(--k0);padding:8rem 1.5rem 9rem}
+@media(min-width:768px){.loc{padding-inline:3rem}}@media(min-width:1024px){.loc{padding-inline:120px}}
+.loc .hd{text-align:center;margin-bottom:4rem}
+.loc h2{font-size:2rem}@media(min-width:640px){.loc h2{font-size:2.5rem}}@media(min-width:1024px){.loc h2{font-size:4rem}}
+.lgrid{display:grid;gap:1.5rem}@media(min-width:1024px){.lgrid{grid-template-columns:1fr 1.25fr;align-items:stretch}}
+.lph{position:relative;min-height:36rem;border-radius:999px 999px 1.5rem 1.5rem;overflow:hidden;clip-path:inset(100% 0 0 0 round 999px 999px 24px 24px);transition:clip-path 1.8s var(--io)}
+.lph.in{clip-path:inset(0 0 0 0 round 999px 999px 24px 24px)}
+.lph img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.lph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(5,4,3,.85))}
+.lph .cap{position:absolute;z-index:2;left:2rem;right:2rem;bottom:2rem}
+.lph .cap h3{font-weight:300;font-size:1.8rem;color:var(--gl)}
+.lph .cap p{color:var(--tm);margin-top:.3rem}
+.lmap{position:relative;min-height:36rem;border-radius:1.5rem;overflow:hidden;background:var(--k2);box-shadow:inset 0 0 0 1px rgba(201,163,92,.2)}
+#map{position:absolute;inset:0}
+.lmap .mfb{position:absolute;inset:0;display:grid;place-items:center;color:var(--tm);font-size:.9rem}
+.lmap .acts{position:absolute;z-index:3;left:1.2rem;bottom:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.pin{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.pin .bd{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(5,4,3,.85);box-shadow:inset 0 0 0 1px rgba(236,214,162,.5),0 10px 30px rgba(0,0,0,.5);color:var(--gl);font-size:13px;white-space:nowrap}
+.pin .bd img{height:26px}
+.pin .st{width:2px;height:26px;background:linear-gradient(var(--gl),transparent)}
+.pin .bd{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+.maplibregl-ctrl-group{background:rgba(5,4,3,.7)!important}.maplibregl-ctrl-group button span{filter:invert(.85) sepia(1) saturate(2)}
+.maplibregl-ctrl-attrib{background:rgba(5,4,3,.6)!important;color:var(--tf)!important}.maplibregl-ctrl-attrib a{color:var(--tm)!important}
 /* preloader */
 #pre{position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--k0)}
 #pre .lo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
@@ -280,7 +339,7 @@ footer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 
 <nav class="nav" id="nav">
   <div class="g"><a class="pill brand" href="#top" aria-label="IJA Events"><img src="/a/logo.svg" alt="IJA Events"></a>
-  <div class="pill links"><a href="#sallat">Sallat</a><a href="#sherbimet">Shërbimet</a><a href="#galeria">Galeria</a><a href="#kontakt">Kontakt</a></div></div>
+  <div class="pill links"><a href="#sallat">Sallat</a><a href="#sherbimet">Shërbimet</a><a href="#v360">360°</a><a href="#galeria">Galeria</a><a href="#vendndodhja">Vendndodhja</a><a href="#kontakt">Kontakt</a></div></div>
   <a class="cta-g mag" href="tel:+355692087803">Na telefononi</a>
 </nav>
 
@@ -332,6 +391,15 @@ footer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
   </div>
 </section>
 
+<section class="v360" id="v360" aria-label="Sallat në 360°">
+  <canvas id="vc"></canvas><div class="vshade"></div><div class="hsl" id="hsl"></div><div class="vf" id="vf"></div>
+  <div class="top"><p class="eb"><i></i>Pamje 360°</p><h2 class="disp rh gt" data-text="Ecni brenda sallave"></h2><p class="hint"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10h.5V4a1.5 1.5 0 0 1 3 0v6h.5V6a1.5 1.5 0 0 1 3 0v8.5c0 4-2.7 7.5-7 7.5-3 0-4.6-1.4-6.3-3.8L3.2 14a1.6 1.6 0 0 1 2.5-2L8 14.3V11z"/></svg>Tërhiqni për të parë përreth</p></div>
+  <span class="vname" id="vname">Salla e Madhe</span>
+  <div class="hcard" id="hcard"><span class="x" id="hcx">×</span><small id="hcK"></small><h4 id="hcH"></h4><p id="hcP"></p></div>
+  <div class="vbar"><div class="rooms" id="rooms"></div>
+    <div class="vctl"><button id="vZo" aria-label="Zvogëlo"><svg viewBox="0 0 24 24"><path d="M5 11h14v2H5z"/></svg></button><button id="vZi" aria-label="Zmadho"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button><button id="vAuto" class="on" aria-label="Rrotullim automatik"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 7.7 6H22l-3.5 4-3.5-4h2.6A6 6 0 1 0 18 15.5l1.6 1.2A8 8 0 1 1 12 4z"/></svg></button><button id="vFull" aria-label="Ekran i plotë"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button></div></div>
+</section>
+
 <section class="works" id="galeria"><div class="stg">
   <div class="bk" id="bk"></div><div class="bk"><div class="dim"></div></div>
   <h2 class="disp rh gt" data-text="Galeria"></h2>
@@ -349,6 +417,14 @@ footer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
       <article class="bc wide cr tilt"><img src="/a/p/grand4-1600.jpg" srcset="/a/p/grand4-1600.jpg 1600w,/a/p/grand4-2800.jpg 2800w,/a/full/grand4.jpg 7008w" sizes="(min-width:1024px) 50vw,100vw" alt="" loading="lazy"><h3>Dreka përkujtimore</h3><p>Menu tradicionale të përgatitura me kujdes, për pak ose shumë të ftuar, me shërbim të respektueshëm.</p></article>
       <article class="bc cr tilt"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2c1.6 2.3 2.6 4 2.6 5.6A2.6 2.6 0 0 1 12 10.2a2.6 2.6 0 0 1-2.6-2.6C9.4 6 10.4 4.3 12 2zM10 12h4v10h-4z"/></svg></div><div><h3>Pritje ngushëllimesh</h3><p style="margin-top:.6rem">Salla të qeta, kafe dhe ujë për të ftuarit — gati sapo na telefononi.</p></div></article>
       <article class="bc cr tilt"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.4 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.4 0 5.8 3.4 4.4 6.8C19.5 16.4 12 21 12 21z"/></svg></div><div><h3>Të dyzetat &amp; vjetorët</h3><p style="margin-top:.6rem">Përkujtime të organizuara sipas zakonit dhe dëshirës suaj, nga salla deri te dreka.</p></div></article>
+    </div>
+  </section>
+  <section class="loc" id="vendndodhja">
+    <div class="hd"><p class="eb"><i></i>Vendndodhja</p><h2 class="disp rh gt" data-text="Na gjeni lehtë në Tiranë"></h2></div>
+    <div class="lgrid">
+      <div class="lph" id="lph"><img id="lphi" src="/a/p/ext-1600.jpg" srcset="/a/p/ext-1600.jpg 1600w,/a/p/ext-2800.jpg 2800w,/a/full/ext.jpg 7008w" sizes="(min-width:1024px) 40vw,100vw" alt="IJA Events – hyrja" loading="lazy"><div class="cap"><h3>IJA Events</h3><p>Shtëpi Përkujtimore · Tiranë</p></div></div>
+      <div class="lmap"><div id="map"></div><div class="mfb" id="mfb">Duke ngarkuar hartën…</div>
+        <div class="acts"><a class="btn-g mag" style="margin:0" href="https://www.google.com/maps/dir/?api=1&destination=41.3398973,19.8395694" target="_blank" rel="noopener">Merrni drejtimet</a><a class="btn-o" style="margin:0;background:rgba(5,4,3,.6)" href="https://www.google.com/maps?q=41.3398973,19.8395694" target="_blank" rel="noopener">Google Maps</a></div></div>
     </div>
   </section>
 </div>
@@ -372,7 +448,7 @@ footer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
       <div class="sp"></div>
       <nav class="fnav">
         <div class="gp"><div><h4>Lidhje</h4><a href="#top">Kthehu lart</a></div>
-          <div><h4>Faqja</h4><a href="#sallat">Sallat</a><a href="#sherbimet">Shërbimet</a><a href="#galeria">Galeria</a><a href="#kontakt">Kontakt</a></div></div>
+          <div><h4>Faqja</h4><a href="#sallat">Sallat</a><a href="#sherbimet">Shërbimet</a><a href="#v360">360°</a><a href="#galeria">Galeria</a><a href="#vendndodhja">Vendndodhja</a><a href="#kontakt">Kontakt</a></div></div>
         <div class="gp"><div><h4>Kontakt</h4><address>IJA Events · Tiranë</address><a href="tel:+355692087803">+355 69 208 7803</a><a href="https://wa.me/355692087803" target="_blank" rel="noopener">WhatsApp</a></div>
           <div><h4>Na gjeni</h4><a href="https://www.google.com/maps?q=41.3398973,19.8395694" target="_blank" rel="noopener">Google Maps</a></div></div>
       </nav>
@@ -482,6 +558,66 @@ onTick(()=>{const r=works.getBoundingClientRect();if(r.bottom<-200||r.top>innerH
 const fw=$('#filmwrap'),fv=$('#fv'),iris=$('#iris');let ff=0;
 onTick(()=>{const r=fw.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;const pin=Math.max(1,fw.offsetHeight-vh);const tg=r.top>0?.5*(1-Math.min(r.top/vh,1)):.5+.5*Math.min(-r.top/pin,1);ff+=(tg-ff)*.12;
   fv.style.transform=`scale(${(1.2-ff*.2+Math.max(0,ff-.5)*.12).toFixed(4)})`;iris.style.setProperty('--ir',(eoc(clamp01(ff/.45))*85).toFixed(2)+'%')});
+
+/* 360° halls */
+import('three').then(THREE=>{
+ const HFU='/hfu/user_3JJdXTgHZ1RefQgaL5TKAYaM9hz/';
+ const HALLS=[
+  {id:'grand',name:'Salla e Madhe',pano:HFU+'cd706b80-84a6-44a5-aa71-8d46c06d13b3.jpg',hs:[[-1,18,'Llambadari','Llambadari në zemër të sallës, nën tavanin me kasetona dhe dritën e ngrohtë.'],[-60,58,'Tavani me kasetona','Kasetona stuko përgjatë gjithë sallës, secila me dritën e vet të butë.'],[14,-36,'Tavolinat','Tavolina të shtruara me kujdes për drekat përkujtimore, me shërbim të plotë.'],[-131,10,'Relievet e stukos','Medalione dhe korniza stukoje mes kolonave klasike.']]},
+  {id:'royal',name:'Salla Royal',pano:HFU+'93327ffc-0088-4fbb-a540-4f04f5025b3e.jpg',hs:[[58,52,'Llambadarët kristal','Dy llambadarë kristali shpërndajnë dritë të qetë në tavan.'],[-4,-22,'Këndi i ndenjes','Divan i rehatshëm për familjen dhe të afërmit më të ngushtë.'],[-98,14,'Muret me panele','Panele elegante në korniza të bardha, me aplikë dhe orë muri.']]},
+  {id:'salon',name:'Salloni',pano:HFU+'f60298ad-a067-4e0f-ac74-ce1af46e8e68.jpg',hs:[[0,56,'Llambadari','Llambadar kristali nën një tavan të ndriçuar butë.'],[2,5,'Muri kryesor','Pilastra klasike dhe ekran për foto ose video kujtimi.'],[-162,-8,'Bari i kafesë','Kafe e përgatitur në vend për të ftuarit gjatë ngushëllimeve.']]}];
+ const box=$('#v360'),vc=$('#vc'),hsl=$('#hsl'),vf=$('#vf'),card=$('#hcard'),vname=$('#vname');
+ const V={yaw:0,pitch:0,tyaw:0,tpitch:0,fov:75,tfov:75,vy:0,vp:0,drag:false,auto:true,busy:false,vis:false,hall:null,hs:[]};let r,sc,cam,sph,full=false;const cache={};
+ function init(){r=new THREE.WebGLRenderer({canvas:vc,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;
+  sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(75,1,.1,100);const g=new THREE.SphereGeometry(10,96,64);g.scale(-1,1,1);sph=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0}));sph.rotation.y=-Math.PI/2;sc.add(sph);
+  const rs=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};rs();new ResizeObserver(rs).observe(box);
+  const pts=new Map();let lx,ly,p0=0,f0=75;
+  vc.addEventListener('pointerdown',e=>{vc.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});V.drag=true;V.auto=false;$('#vAuto').classList.remove('on');lx=e.clientX;ly=e.clientY;V.vy=V.vp=0;if(pts.size===2){const[a,b]=[...pts.values()];p0=Math.hypot(a.x-b.x,a.y-b.y);f0=V.tfov}});
+  vc.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const[a,b]=[...pts.values()];V.tfov=f0*p0/Math.hypot(a.x-b.x,a.y-b.y);return}
+    const k=THREE.MathUtils.degToRad(V.fov)/box.clientHeight,dx=(e.clientX-lx)*k,dy=(e.clientY-ly)*k;lx=e.clientX;ly=e.clientY;V.tyaw-=dx;V.tpitch+=dy;V.vy=-dx*.9;V.vp=dy*.9});
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size)V.drag=false};vc.addEventListener('pointerup',up);vc.addEventListener('pointercancel',up);
+  vc.addEventListener('wheel',e=>{if(!full&&!e.ctrlKey)return;e.preventDefault();V.tfov+=e.deltaY*.03},{passive:false});
+  new IntersectionObserver(es=>V.vis=es[0].isIntersecting,{threshold:.02}).observe(box);
+  const tmp=new THREE.Vector3();
+  onTick(()=>{if(!V.vis&&!full)return;if(!V.drag){V.tyaw+=V.vy;V.tpitch+=V.vp;V.vy*=.92;V.vp*=.92;if(V.auto)V.tyaw+=.0009}
+   V.tpitch=Math.max(-1.35,Math.min(1.35,V.tpitch));V.tfov=Math.max(30,Math.min(100,V.tfov));
+   V.yaw+=(V.tyaw-V.yaw)*.08;V.pitch+=(V.tpitch-V.pitch)*.08;V.fov+=(V.tfov-V.fov)*.08;
+   cam.fov=V.fov;cam.updateProjectionMatrix();cam.rotation.order='YXZ';cam.rotation.y=-V.yaw;cam.rotation.x=V.pitch;r.render(sc,cam);
+   const w=box.clientWidth,h=box.clientHeight;V.hs.forEach(({el,v})=>{tmp.copy(v).project(cam);const b=tmp.z>1;el.style.transform=`translate(${((tmp.x*.5+.5)*w).toFixed(1)}px,${((-tmp.y*.5+.5)*h).toFixed(1)}px)`;el.style.opacity=b?0:1;el.style.pointerEvents=b?'none':'auto'})})}
+ const yp=(y,p)=>{y=THREE.MathUtils.degToRad(y);p=THREE.MathUtils.degToRad(p);return new THREE.Vector3(Math.sin(y)*Math.cos(p)*9,Math.sin(p)*9,-Math.cos(y)*Math.cos(p)*9)};
+ const tex=src=>cache[src]?Promise.resolve(cache[src]):new Promise((res,rej)=>new THREE.TextureLoader().load(src,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();cache[src]=t;res(t)},undefined,rej));
+ $('#rooms').innerHTML=HALLS.map(h=>`<button data-h="${h.id}">${h.name}</button>`).join('');
+ $$('#rooms button').forEach(b=>b.onclick=()=>setHall(b.dataset.h));
+ async function setHall(id){const h=HALLS.find(x=>x.id===id);if(!h||V.busy||V.hall===id)return;if(!r)init();V.busy=true;card.classList.remove('show');
+  vf.style.opacity=1;V.tfov=40;await new Promise(z=>setTimeout(z,V.hall?800:50));V.hall=id;vname.textContent=h.name;
+  $$('#rooms button').forEach(b=>b.classList.toggle('on',b.dataset.h===id));
+  hsl.innerHTML='';V.hs=h.hs.map(([y,p,t,d])=>{const el=document.createElement('button');el.className='hs';el.innerHTML=`<i></i><span>${t}</span>`;el.setAttribute('aria-label',t);
+   el.onclick=ev=>{ev.stopPropagation();$('#hcK').textContent=h.name;$('#hcH').textContent=t;$('#hcP').textContent=d;card.classList.add('show');V.auto=false;V.tyaw=THREE.MathUtils.degToRad(y);V.tpitch=THREE.MathUtils.degToRad(p)*.8;V.tfov=55};hsl.appendChild(el);return{el,v:yp(y,p)}});
+  try{sph.material.dispose();sph.material=new THREE.MeshBasicMaterial({map:await tex(h.pano)})}catch(e){}
+  V.yaw=-.5;V.tyaw=0;V.pitch=V.tpitch=0;V.fov=110;V.tfov=75;vf.style.opacity=0;V.busy=false}
+ $('#hcx').onclick=()=>{card.classList.remove('show');V.tfov=75};
+ $('#vAuto').onclick=()=>{V.auto=!V.auto;$('#vAuto').classList.toggle('on',V.auto)};
+ $('#vZi').onclick=()=>V.tfov-=12;$('#vZo').onclick=()=>V.tfov+=12;
+ $('#vFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else box.requestFullscreen?.().catch(()=>{})};
+ document.addEventListener('fullscreenchange',()=>full=!!document.fullscreenElement);
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!V.hall)setHall('grand')},{rootMargin:'600px'}).observe(box);
+});
+/* location: arch photo reveal + parallax + dark 3D map */
+{const lph=$('#lph'),li=$('#lphi');inView(lph,()=>lph.classList.add('in'));
+ onTick(()=>{const r=lph.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;li.style.transform=`translate3d(0,${(k*-8).toFixed(2)}%,0) scale(1.04)`});
+ const IJA=[19.8395694,41.3398973],fail=()=>$('#mfb').textContent='Harta nuk u ngarkua — përdorni butonin Google Maps.';
+ const init=()=>{let map;try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:IJA,zoom:15,maxPitch:75,attributionControl:{compact:true},cooperativeGestures:true})}catch(e){return fail()}
+  map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+  map.on('load',()=>{$('#mfb').style.display='none';
+   const src=Object.entries(map.getStyle().sources).find(([k,v])=>v.type==='vector')?.[0],before=map.getStyle().layers.find(l=>l.type==='symbol')?.id;
+   if(src){try{map.addLayer({id:'b3d',type:'fill-extrusion',source:src,'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],8],0,'#2a2114',40,'#4a3818',90,'#7a5a2c'],'fill-extrusion-height':['interpolate',['linear'],['zoom'],13,0,14.5,['coalesce',['get','render_height'],8]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.9}},before)}catch(e){}}
+   const el=document.createElement('div');el.className='pin';el.innerHTML='<div class="bd"><img src="/a/logo.svg" alt="">IJA Events</div><i class="st"></i>';el.onclick=()=>open('https://www.google.com/maps?q=41.3398973,19.8395694','_blank');
+   new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(IJA).addTo(map);
+   map.flyTo({center:IJA,zoom:17.2,pitch:62,bearing:-28,duration:RM?0:5200,essential:true});
+   let rot=true;const orbit=()=>{if(!rot||RM)return;map.easeTo({bearing:map.getBearing()+40,duration:16000,easing:x=>x});map.once('moveend',()=>rot&&orbit())};map.once('moveend',orbit);
+   ['dragstart','zoomstart','rotatestart','pitchstart'].forEach(ev=>map.on(ev,e=>{if(e.originalEvent)rot=false}))})};
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(c);
+  const s=document.createElement('script');s.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';s.onload=init;s.onerror=fail;document.head.appendChild(s)},{rootMargin:'800px'}).observe($('#map'))}
 /* form -> WhatsApp */
 $$('.fld input').forEach(i=>i.addEventListener('input',()=>i.parentElement.classList.toggle('has',!!i.value.trim())));
 $('#cf').addEventListener('submit',e=>{e.preventDefault();const n=$('#n').value.trim(),t=$('#t').value.trim(),m=$('#m').value.trim();const cs=$('#cs');
